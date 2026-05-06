@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package temperature;
+
+// Serviço gRPC que o cliente consulta
+service TemperatureService {
+  // Retorna a leitura mais recente
+  rpc GetLatest (EmptyRequest) returns (TemperatureReply) {}
+
+  // Retorna as últimas N médias armazenadas
+  rpc GetHistory (HistoryRequest) returns (HistoryReply) {}
+
+  // Retorna estatísticas gerais (min, max, média geral)
+  rpc GetStats (EmptyRequest) returns (StatsReply) {}
+}
+
+message EmptyRequest {}
+
+message HistoryRequest {
+  int32 limit = 1; // quantos registros retornar
+}
+
+message TemperatureReply {
+  float average        = 1;
+  float min_temp       = 2;
+  float max_temp       = 3;
+  int32 sample_count   = 4;
+  string timestamp     = 5;
+}
+
+message HistoryReply {
+  repeated TemperatureReply records = 1;
+}
+
+message StatsReply {
+  float overall_avg  = 1;
+  float overall_min  = 2;
+  float overall_max  = 3;
+  int32 total_records = 4;
+}
